@@ -10,6 +10,8 @@
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-11-06
+
 ### Changed
 - **名前を「X Reply Hider」に戻す**: 1.1.1 で変えた「Reply Hider for the 24th Letter」から、元の名前に戻した。リポジトリ名も `x-reply-hider` に戻した。
 
