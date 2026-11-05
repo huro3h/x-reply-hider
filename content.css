@@ -1,70 +1,70 @@
-[data-rh24-hidden] {
+[data-xrh-hidden] {
   display: none !important;
 }
 
 /* 非表示にしたリプライへつながっていた会話の縦線 */
-[data-rh24-line-off] {
+[data-xrh-line-off] {
   visibility: hidden !important;
 }
 
 /* 縦線を切ったポストの下に区切り線を補う */
-[data-rh24-cut-below]::after {
+[data-xrh-cut-below]::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: var(--rh24-sep-width, 1px);
-  background: var(--rh24-sep-color, rgb(47, 51, 54));
+  height: var(--xrh-sep-width, 1px);
+  background: var(--xrh-sep-color, rgb(47, 51, 54));
   pointer-events: none;
 }
 
 /* 隠したリプライの先も会話が続くとき、つなぎ目を点線にする（間を省略した目印）。
    前のポストは線の下端 16px、次のポストはセル上端からアバターまでの線を点線で描き直す */
-[data-rh24-gap-below]::after,
-[data-rh24-gap-above]::before {
+[data-xrh-gap-below]::after,
+[data-xrh-gap-above]::before {
   content: "";
   position: absolute;
-  left: var(--rh24-line-x, 31px);
-  width: var(--rh24-line-w, 2px);
+  left: var(--xrh-line-x, 31px);
+  width: var(--xrh-line-w, 2px);
   pointer-events: none;
 }
 
-[data-rh24-gap-below]::after {
-  top: var(--rh24-gap-top, 0);
+[data-xrh-gap-below]::after {
+  top: var(--xrh-gap-top, 0);
   bottom: 0;
   background:
-    linear-gradient(var(--rh24-line-color, rgb(51, 54, 57)), var(--rh24-line-color, rgb(51, 54, 57))) top / 100% calc(100% - 16px) no-repeat,
-    repeating-linear-gradient(to top, var(--rh24-line-color, rgb(51, 54, 57)) 0 2px, transparent 2px 5px) bottom / 100% 16px no-repeat;
+    linear-gradient(var(--xrh-line-color, rgb(51, 54, 57)), var(--xrh-line-color, rgb(51, 54, 57))) top / 100% calc(100% - 16px) no-repeat,
+    repeating-linear-gradient(to top, var(--xrh-line-color, rgb(51, 54, 57)) 0 2px, transparent 2px 5px) bottom / 100% 16px no-repeat;
 }
 
-[data-rh24-gap-above]::before {
+[data-xrh-gap-above]::before {
   top: 0;
-  height: var(--rh24-gap-height, 8px);
-  background: repeating-linear-gradient(to bottom, transparent 0 3px, var(--rh24-line-color, rgb(51, 54, 57)) 3px 5px);
+  height: var(--xrh-gap-height, 8px);
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, var(--xrh-line-color, rgb(51, 54, 57)) 3px 5px);
 }
 
 /* 目印モード: リプライを1行分に縮め、縦線だけ点線で残す */
-[data-rh24-collapsed] {
+[data-xrh-collapsed] {
   height: 32px !important;
   overflow: hidden !important;
 }
 
-[data-rh24-collapsed] > * {
+[data-xrh-collapsed] > * {
   display: none !important;
 }
 
-[data-rh24-collapsed]::before {
+[data-xrh-collapsed]::before {
   content: "";
   position: absolute;
-  left: var(--rh24-line-x, 35px);
-  width: var(--rh24-line-w, 2px);
-  top: var(--rh24-line-top, 0);
-  bottom: var(--rh24-line-bottom, 0);
+  left: var(--xrh-line-x, 35px);
+  width: var(--xrh-line-w, 2px);
+  top: var(--xrh-line-top, 0);
+  bottom: var(--xrh-line-bottom, 0);
   /* 通常モードのつなぎ目と同じく、省略した目印として点線で描く */
-  background: repeating-linear-gradient(to bottom, transparent 0 3px, var(--rh24-line-color, rgb(51, 54, 57)) 3px 5px);
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, var(--xrh-line-color, rgb(51, 54, 57)) 3px 5px);
 }
 
-[data-rh24-collapsed-end] {
-  box-shadow: inset 0 calc(-1 * var(--rh24-sep-width, 1px)) 0 var(--rh24-sep-color, rgb(47, 51, 54));
+[data-xrh-collapsed-end] {
+  box-shadow: inset 0 calc(-1 * var(--xrh-sep-width, 1px)) 0 var(--xrh-sep-color, rgb(47, 51, 54));
 }
