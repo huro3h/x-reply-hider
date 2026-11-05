@@ -1,4 +1,4 @@
-# Reply Hider for the 24th Letter
+# X Reply Hider
 
 X (旧 Twitter) で、**指定したユーザーが書いたリプライだけ**を非表示にする Chrome 拡張 (MV3)。
 

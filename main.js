@@ -10,7 +10,7 @@ const GAP_BELOW_ATTR = "data-rh24-gap-below";
 const GAP_ABOVE_ATTR = "data-rh24-gap-above";
 const COLLAPSED_ATTR = "data-rh24-collapsed";
 const COLLAPSED_END_ATTR = "data-rh24-collapsed-end";
-const MESSAGE_SOURCE = "reply-hider-24th-letter";
+const MESSAGE_SOURCE = "x-reply-hider";
 const REPLY_LABEL = /^\s*(返信先|Replying to)/;
 
 let enabled = new Set();

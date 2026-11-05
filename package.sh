@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")"
 
 version=$(sed -n 's/^ *"version": "\(.*\)",$/\1/p' manifest.json)
-out="reply-hider-24th-letter-$version.zip"
+out="x-reply-hider-$version.zip"
 
 rm -f "$out"
 zip -q -X "$out" \

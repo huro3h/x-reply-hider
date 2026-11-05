@@ -6,7 +6,7 @@
 
 ### 名前（manifest の `name` から自動で入る）
 
-Reply Hider for the 24th Letter
+X Reply Hider
 
 ### 概要（manifest の `description` から自動で入る。132 文字以内）
 
@@ -48,7 +48,7 @@ x.com で、指定したユーザーが他人に書いたリプライだけを�
 ・X Corp. とは関係のない、個人が作った非公式のツールです。
 ・x.com の画面の作りが変わると、正しく動かなくなることがあります。
 
-ソースコード: https://github.com/huro3h/reply-hider-24th-letter
+ソースコード: https://github.com/huro3h/x-reply-hider
 ```
 
 ### カテゴリ・言語
@@ -97,9 +97,9 @@ x.com のページ上で、表示されている各ポストが登録したユ�
 
 ### プライバシー ポリシーの URL
 
-https://github.com/huro3h/reply-hider-24th-letter/blob/main/PRIVACY.md
+https://github.com/huro3h/x-reply-hider/blob/main/PRIVACY.md
 
 ## パッケージ
 
-`./package.sh` で `reply-hider-24th-letter-<version>.zip` を作り、ダッシュボードにアップロードする。
+`./package.sh` で `x-reply-hider-<version>.zip` を作り、ダッシュボードにアップロードする。
 zip には動作に必要なファイルだけを入れる（`.gitignore` で zip は除外済み）。

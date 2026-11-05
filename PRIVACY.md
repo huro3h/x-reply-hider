@@ -1,6 +1,6 @@
 # プライバシーポリシー
 
-Reply Hider for the 24th Letter（以下「この拡張機能」）が扱うデータについて説明します。
+X Reply Hider（以下「この拡張機能」）が扱うデータについて説明します。
 
 ## 外部への送信
 
@@ -37,4 +37,4 @@ x.com / twitter.com のページ上で、次の情報を読み取ります。読
 
 ## 問い合わせ
 
-GitHub の Issues からご連絡ください: https://github.com/huro3h/reply-hider-24th-letter/issues
+GitHub の Issues からご連絡ください: https://github.com/huro3h/x-reply-hider/issues

@@ -11,6 +11,7 @@
 ## [Unreleased]
 
 ### Changed
+- **名前を「X Reply Hider」に戻す**: 1.1.1 で変えた「Reply Hider for the 24th Letter」から、元の名前に戻した。リポジトリ名も `x-reply-hider` に戻した。
 - **ストア用スクリーンショットの撮り直し**: Retina の解像度で撮った画面から作り直し、文字をくっきりさせた。見出しと説明文はなくし、Before / After の比較と、隠れる返信を囲む枠だけにした。
 
 ## [1.1.4] - 2026-10-03
