@@ -14,7 +14,6 @@ const showToMe = document.getElementById("show-to-me");
 chrome.storage.sync.get({ showToMe: false }).then((o) => (showToMe.checked = o.showToMe));
 showToMe.addEventListener("change", () => chrome.storage.sync.set({ showToMe: showToMe.checked }));
 
-// 旧形式（handles: string[]）からの移行込みで読む
 async function loadUsers() {
   const { users, handles } = await chrome.storage.sync.get(["users", "handles"]);
   if (users) return users;
@@ -93,7 +92,6 @@ form.addEventListener("submit", async (e) => {
   updateUsers((us) => (us.some((u) => u.handle === handle) ? us : [...us, { handle, enabled: true }]));
 });
 
-// 表示名は x.com 側で見つかり次第保存されるので、開いている間も追従する
 chrome.storage.onChanged.addListener((changes, area) => {
   if ((area === "local" && changes.names) || (area === "sync" && changes.users)) render();
 });

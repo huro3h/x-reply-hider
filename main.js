@@ -1,7 +1,3 @@
-// 登録ユーザーが他人に書いたリプライのセルを非表示にする。
-// リプライ欄などは「返信先」表示が出ないため、React が持つポストのデータで判定する。
-// そのためページの JS 世界（world: MAIN）で動かす。
-
 const TARGETS_ATTR = "data-xrh-targets";
 const HIDDEN_ATTR = "data-xrh-hidden";
 const LINE_OFF_ATTR = "data-xrh-line-off";
@@ -35,7 +31,6 @@ function readTargets() {
   }
 }
 
-// article から React fiber を親方向にたどり、最初に見つかる props.tweet を返す
 function tweetDataOf(article) {
   const key = Object.keys(article).find((k) => k.startsWith("__reactFiber"));
   let fiber = key && article[key];
@@ -55,7 +50,6 @@ function authorOf(article) {
   return link ? link.getAttribute("href").slice(1).toLowerCase() : null;
 }
 
-// データが取れない場合のフォールバック: 本文・引用以外に「返信先」表示があるか
 function hasReplyLabel(article) {
   const names = article.querySelectorAll('[data-testid="User-Name"]');
   const quote = names.length > 1 ? names[1].closest('[role="link"]') : null;
@@ -70,8 +64,6 @@ function hasReplyLabel(article) {
   return false;
 }
 
-// ログイン中のユーザー: 画面左下のアカウント切り替えボタンにあるアバターの testid から読む。
-// 見つからなければサイドバーの「プロフィール」リンクで代用する
 function currentUser() {
   const avatar = document.querySelector('[data-testid="SideNav_AccountSwitcher_Button"] [data-testid^="UserAvatar-Container-"]');
   if (avatar) return avatar.getAttribute("data-testid").slice("UserAvatar-Container-".length).toLowerCase();
@@ -82,19 +74,14 @@ function currentUser() {
 function shouldHide(article, tweet, author, focalId, me) {
   if (!enabled.has(author)) return false;
   if (!tweet) return hasReplyLabel(article);
-  // 開いているポスト自体は残す
   if (tweet.id_str === focalId) return false;
   if (!tweet.in_reply_to_status_id_str) return false;
-  // 自分へのリプライ（連投スレッド）は本人の投稿の続きとして残す
   const replyTo = (tweet.in_reply_to_screen_name ?? "").toLowerCase();
   if (replyTo === author) return false;
-  // 自分宛てのリプライは、オプションがオンなら残す（返信するため）
   if (showToMe && me && replyTo === me) return false;
   return true;
 }
 
-// 会話の縦線: アバター列にある幅 3px 以下の要素。
-// セル上端から始まる短い線が「上からつながる線」、それより下から始まる線が「下へつながる線」。
 function threadLinesOf(cell) {
   const cellRect = cell.getBoundingClientRect();
   const lines = { above: null, below: null };
@@ -107,7 +94,6 @@ function threadLinesOf(cell) {
   return lines;
 }
 
-// 区切り線の色と太さをページ上の実物から取り、CSS 変数にしておく
 function captureSeparatorStyle(cell) {
   const root = document.documentElement;
   if (root.style.getPropertyValue("--xrh-sep-color")) return;
@@ -129,7 +115,6 @@ function visibleSibling(cell, dir) {
   return s;
 }
 
-// 縦線の位置・太さ・色をページ上の実物から取り、目印モードの線に使う
 function captureLineStyle(cell, line) {
   const root = document.documentElement;
   if (root.style.getPropertyValue("--xrh-line-color")) return;
@@ -139,8 +124,6 @@ function captureLineStyle(cell, line) {
   root.style.setProperty("--xrh-line-w", `${r.width}px`);
 }
 
-// 隠したリプライの先も会話が続くとき、つなぎ目を点線で描き直す。
-// 線を切ると文脈が途切れ、実線のままだと前後のポストが直接やり取りしたように見えるため
 function markGap(prev, below, next, above) {
   captureLineStyle(prev, below);
   below.setAttribute(LINE_OFF_ATTR, "");
@@ -151,8 +134,6 @@ function markGap(prev, below, next, above) {
   next.style.setProperty("--xrh-gap-height", `${above.getBoundingClientRect().height}px`);
 }
 
-// 非表示にしたセルで会話が途切れるなら、前後の線を切る。
-// 前後とも線がある（隠したリプライの先も会話が続く）ときは、点線でつなぐ
 function repairThreadLines() {
   for (const cell of document.querySelectorAll(`[${HIDDEN_ATTR}]`)) {
     const prev = visibleSibling(cell, "previousElementSibling");
@@ -171,7 +152,6 @@ function repairThreadLines() {
   }
 }
 
-// 目印モード: 縮めたセルに、前後のポストとつながる分だけ縦線を描く
 function drawTraceLines() {
   for (const cell of document.querySelectorAll(`[${COLLAPSED_ATTR}]`)) {
     const prev = cell.previousElementSibling;
@@ -184,7 +164,6 @@ function drawTraceLines() {
     const toNext = Boolean(above) || next?.hasAttribute(COLLAPSED_ATTR);
     cell.style.setProperty("--xrh-line-top", fromPrev ? "0" : "50%");
     cell.style.setProperty("--xrh-line-bottom", toNext ? "0" : "50%");
-    // 会話の最後だったリプライなら区切り線を引く
     if (!toNext) cell.setAttribute(COLLAPSED_END_ATTR, "");
   }
 }
@@ -195,7 +174,6 @@ function clearDecorations() {
   }
 }
 
-// 区切り線の見本を探す（まだ取れていなければ）
 function ensureSeparatorStyle() {
   if (document.documentElement.style.getPropertyValue("--xrh-sep-color")) return;
   for (const cell of document.querySelectorAll(`[data-testid="cellInnerDiv"]:not([${HIDDEN_ATTR}]):not([${COLLAPSED_ATTR}])`)) {
@@ -204,7 +182,6 @@ function ensureSeparatorStyle() {
   }
 }
 
-// 表示名の絵文字は <img alt="😀"> で描かれるので、textContent だけだと絵文字が抜ける
 function textWithEmoji(el) {
   let text = "";
   for (const node of el.childNodes) {
@@ -215,8 +192,6 @@ function textWithEmoji(el) {
   return text;
 }
 
-// 登録ユーザーの表示名を content.js に知らせる（設定画面に表示するため）。
-// 保存済みの名前と違えば content.js 側で上書きされるので、改名にも追従する。
 function noteName(handle, tweet, article, pending) {
   if (!registered.has(handle)) return;
   const link = authorLinkOf(article);
@@ -226,7 +201,6 @@ function noteName(handle, tweet, article, pending) {
   pending[handle] = name;
 }
 
-// 前回の結果と食い違うセルだけ属性を付け外しする（セルは仮想スクロールで使い回される）
 function applyMarks(attr, marks) {
   for (const cell of document.querySelectorAll(`[${attr}]`)) {
     if (!marks.has(cell)) {

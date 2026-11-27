@@ -2,12 +2,10 @@
   display: none !important;
 }
 
-/* 非表示にしたリプライへつながっていた会話の縦線 */
 [data-xrh-line-off] {
   visibility: hidden !important;
 }
 
-/* 縦線を切ったポストの下に区切り線を補う */
 [data-xrh-cut-below]::after {
   content: "";
   position: absolute;
@@ -19,8 +17,6 @@
   pointer-events: none;
 }
 
-/* 隠したリプライの先も会話が続くとき、つなぎ目を点線にする（間を省略した目印）。
-   前のポストは線の下端 16px、次のポストはセル上端からアバターまでの線を点線で描き直す */
 [data-xrh-gap-below]::after,
 [data-xrh-gap-above]::before {
   content: "";
@@ -44,7 +40,6 @@
   background: repeating-linear-gradient(to bottom, transparent 0 3px, var(--xrh-line-color, rgb(51, 54, 57)) 3px 5px);
 }
 
-/* 目印モード: リプライを1行分に縮め、縦線だけ点線で残す */
 [data-xrh-collapsed] {
   height: 32px !important;
   overflow: hidden !important;
@@ -61,7 +56,6 @@
   width: var(--xrh-line-w, 2px);
   top: var(--xrh-line-top, 0);
   bottom: var(--xrh-line-bottom, 0);
-  /* 通常モードのつなぎ目と同じく、省略した目印として点線で描く */
   background: repeating-linear-gradient(to bottom, transparent 0 3px, var(--xrh-line-color, rgb(51, 54, 57)) 3px 5px);
 }
 
